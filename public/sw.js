@@ -2,7 +2,7 @@
    Network-first : l'utilisateur reçoit toujours la dernière version publiée.
    Bump CACHE_VERSION à chaque mise à jour du shell de l'application. */
 
-const CACHE_VERSION = 'bourgade-fm-v1';
+const CACHE_VERSION = 'bourgade-fm-v3';
 const SHELL = [
   '/',
   '/index.html',
@@ -57,17 +57,14 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const network = fetch(request)
-        .then((response) => {
-          if (response && response.ok && response.type === 'basic') {
-            const copy = response.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || network;
-    })
+    fetch(request)
+      .then((response) => {
+        if (response && response.ok && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(request))
   );
 });
