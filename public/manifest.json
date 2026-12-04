@@ -1,0 +1,34 @@
+{
+  "name": "BOURGADE FM 94.3 — La radio des bourgs",
+  "short_name": "Bourgade FM",
+  "description": "La radio des bourgs, faubourgs et bourgades du Burkina Faso, émettant depuis Ouahigouya sur 94.3 MHz, en direct 24 h/24.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#07080b",
+  "theme_color": "#07080b",
+  "categories": ["music", "news", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
